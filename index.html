@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đào Nhật Khánh - Dynamic Auditing & Sports Portfolio</title>
+    <style>
+        /* Modern Dark & Neon Style */
+        :root {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --main-accent: #00f2fe; /* Neon Cyan */
+            --second-accent: #4facfe; /* Cool Blue */
+            --vibrant-gradient: linear-gradient(135deg, var(--second-accent) 0%, var(--main-accent) 100%);
+            --shadow-neon: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Import this font later for better look */
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section - Colorful & Dramatic */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, rgba(79, 172, 254, 0.2) 0%, rgba(18, 18, 18, 0.1) 70%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            margin: 10px 0 5px 0;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--vibrant-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-top: 10px;
+        }
+
+        /* --- CSS FOR DYNAMIC PROFILE IMAGE --- */
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg-card);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.6);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        /* ------------------------------------- */
+
+        /* Sections and Layout */
+        section {
+            background: var(--bg-card);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.15);
+        }
+
+        h2 {
+            color: var(--main-accent);
+            font-size: 2rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--vibrant-gradient);
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        /* Flexible Content Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Small Cards for info */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .card h3 {
+            margin-top: 0;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+        }
+        
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Lists with Custom Bullet */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            color: var(--text-secondary);
+        }
+
+        ul li::before {
+            content: '✓'; /* Checkmark for cool feel */
+            color: var(--main-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Activity Highlighting */
+        .extracurricular ul li::before {
+            content: '★'; /* Star for achievements */
+            color: #f1c40f; /* Gold Star */
+        }
+        
+        .basketball-highlights h3 {
+            color: #e67e22; /* Orange for basketball feel */
+        }
+
+        /* Contact Section - Bright & Focus */
+        .contact-info {
+            text-align: center;
+            background: var(--vibrant-gradient);
+            color: #fff;
+            padding: 50px 20px;
+            border-radius: 15px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .contact-info h2 {
+            color: #fff;
+            justify-content: center;
+        }
+        
+        .contact-info h2::before { display: none; }
+
+        .contact-item {
+            margin: 15px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .contact-item span {
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Import Google Font for the modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap');
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="picportcsdl.jpg" alt="Đào Nhật Khánh Profile" class="profile-img">
+        <h1>Đào Nhật Khánh</h1>
+        <p>Accounting - Auditing Student | ACCA Career-Oriented Trainee | Foreign Trade University</p>
+    </header>
+
+    <div class="grid-2">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>I am an active and motivated person who loves sports and always tries to improve myself. I am studying at Foreign Trade University with a career-oriented program in international auditing (ACCA). My goal is to build a career in auditing, where I can use my skills and keep learning.</p>
+        </section>
+
+        <section id="achievements">
+            <h2>Academic Achievements</h2>
+            <ul>
+                <li>Second Prize – City Excellent Student Competition in Physics (Grade 11).</li>
+                <li>IELTS 7.0</li>
+            </ul>
+        </section>
+    </div>
+
+    <section id="academic">
+        <h2>Academic Background</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Foreign Trade University</h3>
+                <p>Bachelor of Accounting - Auditing<br>
+                ACCA Career-Oriented Program</p>
+            </div>
+            <div class="card">
+                <h3>Nguyen Hue Gifted High School</h3>
+                <p>High School Diploma<br>
+                Class specializing in Physics</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="extracurricular" class="extracurricular">
+        <h2>Extracurricular Activities & Sports</h2>
+        <p class="activity-intro card" style="font-style: italic; background: rgba(0, 242, 254, 0.05); border-color: rgba(0, 242, 254, 0.1);">I actively take part in extracurricular activities, especially basketball. Playing basketball has helped me improve teamwork, discipline, and perseverance. It also keeps me energetic and motivated, which supports both my studies and personal growth.</p>
+        
+        <div class="basketball-highlights" style="margin-top: 25px;">
+            <h3>Basketball Highlights:</h3>
+            <ul>
+                <li>Champion - New Generation Summer Cup</li>
+                <li>Champion - 3x3 Slam Dunk Tournament (FTU Miracles)</li>
+                <li>Champion - 3x3 Basketball (FTU Olympics 2025)</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="contact-info">
+        <h2>CONTACT</h2>
+        <p>Ready for professional growth or a friendly match!</p>
+        <div class="contact-item"><span>Email:</span> dnkhanh1411@gmail.com</div>
+        <div class="contact-item"><span>Phone:</span> 086 270 0136</div>
+    </div>
+</div>
+
+</body>
+</html>
